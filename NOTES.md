@@ -88,3 +88,25 @@
 
 **Would kill it**
 - No claim added by Josh. If the "mass is the gate" position gets written up as a claim, then a confirmed observation of a mass large enough to matter gravitationally held in superposition past the Diósi–Penrose time would refute it. Proposed tests of gravity-mediated entanglement (Bose et al. 2017; Marletto & Vedral 2017) are aimed at that regime. No date: those experiments have not been done.
+
+## 2026-12-01
+
+**Checked**
+- A section-rewrite prompt Josh pasted (from another assistant), against the chain skill's rules. Recomputed every unit cell in its electromagnetism list by hand from the defining formulas (F = qvB, V = L·dI/dt, V = IR, V = Q/C, SI units of μ0 and ε0).
+- Tried to read the OpenStax University Physics Vol 2 licence page. The fetch failed: openstax.org is not reachable from this environment.
+
+**Found**
+- All eight cells in the pasted list are correct: electric field kg·m/s², voltage kg·m²/s², magnetic field kg/s, inductance kg·m², resistance kg·m²/s, inverse capacitance kg·m²/s², μ0 kg·m, 1/ε0 kg·m³/s². c = √((1/ε0)/μ0) lands on m/s and Z0 = √((1/ε0)·μ0) lands on kg·m²/s, the resistance cell. No swapped roles.
+- μ0 is inductance per metre and 1/ε0 is inverse capacitance times a metre, so the medium's pair sits on the same L / 1-over-C ladder, two second-moves apart, shifted by metres.
+- Rewrote the prompt in the chain's terms: `pile/section_prompt.md`. Added lines are marked.
+
+**Failed**
+- The licence claim (older copies attribution-only, current preface adding non-commercial and share-alike) is unverified. Claude could not open the page.
+- The two moves (multiply by a metre, divide by a second) cannot reach any cell with a metre underneath. The prompt's own unit-writing example, kg/(m·s²), is such a cell. In a current-and-resistance chapter that puts carrier density (count per m³), current density (count per m²·s), pressure and energy density outside the grid as written.
+- Current, 1/s, contains no kg, so "every quantity is a cell reached from kg" does not hold for bare counts and count rates.
+- Temperature has no cell. The resistance chapter's temperature coefficient will not translate without a new constant, which the prompt forbids.
+- The chain skill's Return Lens defines voltage as h times a return rate per charge. The pasted prompt bans Planck's constant. The two give voltage two definitions. Not resolved; the rewrite keeps the kilogram-zone version because that is what Josh pasted.
+- "@Study" in Josh's message did not resolve to any file or folder in this repository.
+
+**Would kill it**
+- No claim added. The prompt has not been run. The first section's "did not translate" list is the check on whether the three predicted misses above (metre underneath, bare counts, temperature) actually show up.
