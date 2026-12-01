@@ -110,3 +110,28 @@
 
 **Would kill it**
 - No claim added. The prompt has not been run. The first section's "did not translate" list is the check on whether the three predicted misses above (metre underneath, bare counts, temperature) actually show up.
+
+### 2026-12-01, addendum — handoff review and first section
+
+**Checked**
+- The "IBK and Return Framework" handoff Josh pasted (from another assistant), sections 3–14: every formula re-derived by hand. The grid image "Momentum at the centre" compared cell by cell against the handoff's table.
+- OpenStax University Physics Vol 2 source: cloned openstax/osbooks-university-physics-bundle at commit 2300d5b (8 Sep 2026). Read LICENSE, the Volume 2 collection file, and module m58412 (5.1 Electric Charge) in full.
+- Wrote `pile/openstax_up2/` (SOURCE.md, 05.1_electric_charge.md, check_05_1.py). Checker ran: 9 of 9 answers reproduce.
+
+**Found**
+- No formula errors in the handoff. Verified: the four SI constants; I = Z0/ω0, B = bZ0, K = Z0·ω0; z² + bz + 1; Z/Z0 = b + i(r − 1/r) = b + 2i·sinh(ln r); half-power results ω2 − ω1 = B/I and ω1·ω2 = K/I; b = 2ζ = 1/Q = Δω/ω0; the two-mass modes; e²L, e²R, e²/C landing on kg·m², kg·m²/s, kg·m²/s²; e²·Zvac = 2αh; the changing-stiffness energy term ½·K̇·x².
+- Licence in the source repository is CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike).
+- Section 5.1 contains no equation of motion. No IBK correspondence exists there and none was forced.
+
+**Failed**
+- "Everything should fit on this grid" does not hold for the first section taken strictly. Charge is a count, and every grid cell carries kg, so charge, current, bare length and bare time have no cell.
+- The grid image mislabels six cells. Force density / pressure gradient is kg/(m²·s²), not the m⁻³ cell. Pressure rate is kg/(m·s³), the same cell as power density, not the m⁻² cell. "Force rate density", "momentum flow" at kg·m³/s, "force moment density" at kg·m³/s² and "power per length in volume" do not match those addresses. The image also reads m² as "two metres" and describes pressure gradient as "per area". The handoff's table marks these cells "address only", which is the correct treatment.
+- Three sources disagree on Planck's constant: the earlier section prompt bans it, Josh said the learner stays above quantum, and the handoff lists h as an anchor and uses it in section 13. The chain skill's Return Lens also defines voltage with h. Not resolved.
+- The handoff's link format has 14 fields; the chain skill's has 6. The draft uses the 14-field one and keeps the skill's rule of leaving a field out rather than inventing it.
+- Two textbook problems in 5.1 need constants outside the anchors (electron mass; copper's atomic mass and atoms per mole). Left out.
+- Five of eight draft episodes test only a unit conversion, because the coulomb is defined by e.
+- The handoff itself was not saved to the repository. A later session will not have it unless Josh adds the file.
+- Josh's episode format has still not been supplied. Episodes are in an interim table.
+
+**Would kill it**
+- No claim added. Draft links carry their own "breaks if" lines where a real measurement could show one.
