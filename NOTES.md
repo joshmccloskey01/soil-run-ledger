@@ -135,3 +135,40 @@
 
 **Would kill it**
 - No claim added. Draft links carry their own "breaks if" lines where a real measurement could show one.
+
+## 2026-12-08
+
+**Checked**
+- Josh's ask: "Interrogate tiny stories and try and find the mechanism." Read as: take a TinyStories model, pick one thing it does reliably, and find which parts of it do the work. No "tiny stories" material exists in this repository; the model and text came from Josh's Mac (`Documents/Function Learning/tiny_stories/`).
+- Model: his local copy of TinyStories-8M (19,702,528 parameters; 8 layers, 16 attention heads each, width 256). Text: his 2,000-story `val_eval.txt` from the ts_match run.
+- Behaviour picked by Claude, not by Josh: recalling a character's name. A story says "named X"; at every later spot where the next word is X, read the model's probability of X. 764 of 2,000 stories have a single-token "named X"; 111 distinct names; the first 300 of those stories gave 1,377 cases.
+- Scripts and raw output: `experiments/tinystories_names/`.
+
+**Found** (one model, one behaviour, 300 stories)
+- Behaviour: the name is the model's top guess in 74.3% of the 1,377 cases (mean log-probability −0.857 nats; other next tokens in the same stories average −1.30).
+- It reads the name from the story, not from habit. Swapping the intro name for another name from the list, everywhere before the point: the new name gets −1.72, the old name −8.90, and the new name is top guess in 51.1%.
+- One head does most of it: layer 7 (the last), head 7. Replacing only its output with its average drops the name from −0.857 to −3.73 (top guess 74.3% → 19.8%). Other next words in the same stories move by −0.06. The median head moves the name by −0.013. Five random sets of 4 heads moved the name between −0.14 and +0.14.
+- What that head does, step by step, as far as checked:
+  1. Where it looks: when the name is next, 64% of its attention sits on earlier copies of the name; at other positions 11% (100 stories, 479 and 16,582 positions). Its single most-attended token was the name in 433 of 479 cases.
+  2. What it carries: what it reads at the name's position, sent through it alone, makes that exact name the top word out of 50,257 in 161 of 166 stories. Its output pushes the name logit about ten times harder than any other head's (0.571 against ≤0.055, unscaled units).
+  3. So: initial condition, the name sits at an earlier position; transfer, head 7.7 attends there and copies its identity forward; final condition, the name is the top prediction.
+- A second head, layer 5 head 7, helps: removing it drops the name by 0.76 and other words by 0.03. It does not copy the name itself (it pushes the name toward the bottom, rank 49,973). Removing it lowers head 7.7's attention on the name from 0.64 to 0.54. So part of its effect runs through aiming head 7.7.
+- Removing both: name −3.86 from baseline, top guess 8.6%.
+
+**Failed**
+- The first full run hit a 10-minute time limit before the ablation step. Rerun batched; the batched baseline matched the unbatched one to three decimals (−0.857), so the rerun measures the same thing. The control average differs (−1.301 vs −1.322) because the rerun used every 5th control position.
+- Head 7.7 does not copy from the raw word table: sending a name's starting embedding through it gives the right name only 6% of the time (14% among the 111 names). It copies from what earlier layers have built at that position. Which earlier layers build that is not checked.
+- Layer 5 head 7: the attention shift (0.64 → 0.54) looks too small to explain its whole 0.76 effect. The rest of what it does is open.
+- After both top heads are removed, about 25% of the remaining name ability is still unexplained by heads (top-16 removal still leaves the name above chance), and 16 heads together also cost other words −1.17, so past 2–3 heads the removals stop being specific to names.
+- Three heads raise the name when removed (layer 4 head 0 +0.18, layer 7 head 12 +0.12, layer 6 head 2 +0.08). Not examined.
+- Mean-ablation is one choice. Zeroing or swapping from another story could give other sizes. Not run.
+- The swap test leaves the new name as top guess only 51% of the time, against 74% for the real name. The model's prior about which names go with which story words still counts for something. Not measured further.
+- Units: nothing here lands on the kg/m/s ladder. Under the chain skill's admission rule this does not go in as a chain link. It is recorded as a run.
+- Only one model size. The 33M model and Josh's bridge checkpoints were not tested.
+- Josh's project rule asks for a terminal shortcut in `~/.local/bin` for anything pointed to. This session could reach only `~/Documents` on the Mac, so no shortcut was made.
+
+**Would kill it**
+- Claim: in TinyStories-8M, name recall runs mainly through one last-layer head (7.7) that attends to earlier copies of the name and copies it.
+  Refuted if, on a different set of 300 validation stories (e.g. the next 300 with "named X"), removing head 7.7 alone drops the name's log-probability by less than half of the 2.87 measured here, or another head's single removal matches it. Check: next session that touches this model.
+- Claim: head 7.7 copies what is at the name's position.
+  Refuted if patching the name position's layer-7 input from a story with a different name does not make head 7.7 push that different name. Not yet run. Check: same session as above.

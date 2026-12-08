@@ -1,0 +1,10 @@
+1. OV copy L7H7: name embedding -> own name is top token in whole vocab 0.06; top among the 111 names 0.14
+1. OV copy L5H7: name embedding -> own name is top token in whole vocab 0.00; top among the 111 names 0.01
+1. OV copy L7H3: name embedding -> own name is top token in whole vocab 0.00; top among the 111 names 0.01
+1. OV copy L6H2: name embedding -> own name is top token in whole vocab 0.00; top among the 111 names 0.00
+2. L7H7 attention on earlier copies of the name: when the name is next 0.639 (n=479); at all other positions 0.107 (n=16582); log p(name) -0.898
+3. same with L5H7 mean-ablated: name next 0.537; other positions 0.115; log p(name) -1.620
+4. L7H7 single most-attended token when the name is next: 'NAME' 433, ' Max' 8, 'ily' 5, ' Jack' 5, ' Sue' 4, 'Tim' 4, 'Jack' 3, ' Daddy' 3 of 479
+L7H7 value of the intro name position -> name logit: top-1 in vocab 161/166, top among names 163/166, median rank 0 of 50257
+L7H3 value of the intro name position -> name logit: top-1 in vocab 0/166, top among names 6/166, median rank 100 of 50257
+L5H7 value of the intro name position -> name logit: top-1 in vocab 0/166, top among names 0/166, median rank 49973 of 50257

@@ -1,0 +1,7 @@
+
+stories used 300 cases 1377
+A baseline: mean log p(name)=-0.857  p(name) geo-mean=0.425  top-1 rate=0.743  (n=1377)
+  control: mean log p(actual next token) at other positions=-1.301 (n=50516)
+B swap: mean log p(new name)=-1.723  mean log p(old name)=-8.896  new name top-1 rate=0.511
+C attention from t to earlier copies of the name (top 8): L7H7=0.649, L7H13=0.268, L7H11=0.217, L3H7=0.215, L6H11=0.203, L6H2=0.195, L7H1=0.192, L7H2=0.186
+C direct push on the name logit (top 8): L7H7=0.571, L7H3=0.055, L5H7=0.025, L7H13=0.023, L7H11=0.021, L1H12=0.021, L4H15=0.020, L1H5=0.019

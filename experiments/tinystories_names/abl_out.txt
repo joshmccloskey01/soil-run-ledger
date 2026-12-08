@@ -1,0 +1,36 @@
+baseline (batched): name -0.857 control -1.322 top1 0.743 n=1377 control n=10059  [12.1s]
+layer 0 done
+layer 1 done
+layer 2 done
+layer 3 done
+layer 4 done
+layer 5 done
+layer 6 done
+layer 7 done
+single-head ablation, biggest falls in log p(name) [change name | change control]:
+   L7H7  -2.871 | -0.0595
+   L5H7  -0.759 | -0.0276
+   L1H12  -0.232 | -0.2040
+   L3H13  -0.183 | -0.1254
+   L4H15  -0.144 | -0.0547
+   L1H0  -0.137 | -0.0169
+   L6H9  -0.110 | -0.0412
+   L2H0  -0.097 | -0.0048
+   L4H14  -0.097 | -0.0261
+   L3H10  -0.095 | -0.0230
+heads whose removal RAISES log p(name): L4H0 0.178, L7H12 0.119, L6H2 0.079
+median head: name -0.0126 control -0.0110
+biggest control falls: L1H12 -0.204 (name -0.232), L3H13 -0.125 (name -0.183), L0H2 -0.108 (name -0.004), L5H6 -0.084 (name -0.021), L5H4 -0.083 (name -0.003)
+top-1 heads together ['L7H7']: name -2.871 control -0.059 name top1 0.198
+top-2 heads together ['L7H7', 'L5H7']: name -3.858 control -0.094 name top1 0.086
+top-3 heads together ['L7H7', 'L5H7', 'L1H12']: name -4.083 control -0.304 name top1 0.068
+top-4 heads together ['L7H7', 'L5H7', 'L1H12', 'L3H13']: name -4.168 control -0.565 name top1 0.062
+top-6 heads together : name -4.543 control -0.805 name top1 0.049
+top-8 heads together : name -4.792 control -0.846 name top1 0.039
+top-12 heads together : name -4.970 control -1.071 name top1 0.020
+top-16 heads together : name -5.283 control -1.172 name top1 0.025
+random 4 heads ['L6H2', 'L6H11', 'L0H10', 'L4H2']: name 0.010 control -0.031
+random 4 heads ['L7H12', 'L6H7', 'L4H13', 'L7H10']: name 0.062 control -0.105
+random 4 heads ['L5H11', 'L3H7', 'L2H3', 'L4H8']: name 0.018 control -0.045
+random 4 heads ['L2H3', 'L1H8', 'L4H0', 'L2H5']: name 0.135 control -0.113
+random 4 heads ['L4H15', 'L1H9', 'L1H2', 'L5H4']: name -0.140 control -0.194
