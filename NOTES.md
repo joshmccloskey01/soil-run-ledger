@@ -159,7 +159,7 @@
 - The first full run hit a 10-minute time limit before the ablation step. Rerun batched; the batched baseline matched the unbatched one to three decimals (−0.857), so the rerun measures the same thing. The control average differs (−1.301 vs −1.322) because the rerun used every 5th control position.
 - Head 7.7 does not copy from the raw word table: sending a name's starting embedding through it gives the right name only 6% of the time (14% among the 111 names). It copies from what earlier layers have built at that position. Which earlier layers build that is not checked.
 - Layer 5 head 7: the attention shift (0.64 → 0.54) looks too small to explain its whole 0.76 effect. The rest of what it does is open.
-- After both top heads are removed, about 25% of the remaining name ability is still unexplained by heads (top-16 removal still leaves the name above chance), and 16 heads together also cost other words −1.17, so past 2–3 heads the removals stop being specific to names.
+- Past the top two heads, removals stop being specific to names. Removing the top 16 together takes the name to −6.14 (top guess 2.5%), still well above a uniform guess over 50,257 words (−10.8), but other words also fall by −1.17. What carries the remaining name signal is not separated.
 - Three heads raise the name when removed (layer 4 head 0 +0.18, layer 7 head 12 +0.12, layer 6 head 2 +0.08). Not examined.
 - Mean-ablation is one choice. Zeroing or swapping from another story could give other sizes. Not run.
 - The swap test leaves the new name as top guess only 51% of the time, against 74% for the real name. The model's prior about which names go with which story words still counts for something. Not measured further.
