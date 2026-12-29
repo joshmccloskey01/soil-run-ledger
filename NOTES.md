@@ -158,3 +158,27 @@
 
 **Would kill it**
 - Claim: Evenson 1972 is a measurement of c that could have come out otherwise, because its metre (krypton) and second (caesium) were defined separately. Refuted if either the wavelength or the frequency in that work turns out to have used an assumed value of c. Proposed check date (Claude's, not Josh's): 2027-01-15, by reading the full 1972 paper.
+
+### 2026-12-29, addendum: the time section
+
+**Checked**
+- Four claims about time that Claude drafted in the project chat and Josh said yes to checking and merging into the Evenson post. Read through the same page summariser: the abstract of Bailey et al. 1977 (not the paper), Chou et al. 2010, Hafele-Keating 1972 (abstract, plus Wikipedia for the predictions), the hydrogen-maser/caesium comparison (Nature Physics 2018 abstract), Lange et al. 2021 (abstract), a trade article for GPS, Wikipedia for Michelson-Morley, and the 1927 Davisson-Germer paper.
+- Recomputed the 33 cm shift, the GPS daily rates and the muon ratio.
+
+**Found**
+- Muons: factor 29.33, lifetimes 64.419(58) and 64.368(29) microseconds, agreeing with prediction to 2 parts in 1,000 at 95 percent confidence.
+- 33 cm: predicted 3.6e-17, measured (4.1 +/- 1.6)e-17.
+- GPS: +45.7 from height, -7.2 from speed, net about 38.5 microseconds a day (computed). The article says 38.
+- Clocks flown and brought back: -59 +/- 10 ns east (predicted -40 +/- 23), +273 +/- 7 ns west (predicted +275 +/- 21).
+- Davisson-Germer: the 1927 paper's 1.67 angstrom is computed from the voltage. Two teaching pages give 0.165 nm from the 50 degree peak.
+
+**Failed**
+- The draft backed "two clocks part, meet and disagree" with muons and the 33 cm clocks. Neither parts and meets. Hafele-Keating does, so it was added.
+- "The rule doesn't depend on what the clock is made of" is tested directly for gravity (hydrogen, caesium, ytterbium). No side-by-side trip of two unlike clocks was found in this check. The muon result only shows that a decay follows the same speed factor.
+- The 33 cm result is only about 2.6 times its own error.
+- Michelson-Morley shows the round-trip speed is the same in every direction. Alone, it does not show c is the same for every observer, which is how it was offered. The post uses the narrower wording.
+- 1.65 angstrom was not found in the 1927 paper itself.
+- The causal-order point is a consequence of the theory, not a measurement. It is labelled that way in the post.
+
+**Would kill it**
+- Claim: elapsed time depends on the path and not on the kind of clock. Refuted if two unlike good clocks carried together over one trip come back disagreeing by more than their errors. Proposed check date (Claude's, not Josh's): 2027-01-15, by searching for a published test of that kind.
