@@ -135,3 +135,26 @@
 
 **Would kill it**
 - No claim added. Draft links carry their own "breaks if" lines where a real measurement could show one.
+
+## 2026-12-29
+
+**Checked**
+- Josh's base as he printed it into the project chat today: 31 signed lines, plus the pending steps. Looked only for measurements the signed steps lean on.
+- Sources read through a web reader that summarises pages, not from the scans themselves: Evenson et al., Applied Physics Letters 22, 192 (1973), which restates the 1972 frequency, wavelength and speed; Rosa and Dorsey 1907; the GW170817 abstract; Millikan 1916. The 1972 Physical Review Letters paper itself could not be read: its page came back with the numbers missing.
+- Arithmetic recomputed: 1 product, its error, and its distance from the 1983 value.
+
+**Found**
+- 88.376181627 THz x 3.392231376 micrometres = 299,792,456.2 m/s. The stated errors (50 kHz and 0.012 picometres) combine to 1.07 m/s, against the published 1.1. Nearly all of it is the ruler side (1.06), not the clock side (0.17).
+- The 1983 value is 1.8 m/s higher, 1.6 times the published error. With the wavelength recommended in 1973 (3.39223140 micrometres) the same frequency gives 299,792,458.3.
+- Rosa and Dorsey's own figure is 299,710 km/s, good to about 30 km/s apart from the international ohm. The 299,788 figure is a later correction.
+
+**Failed**
+- One laser gives the speed of that light. It does not by itself show a floor shared by every connection, which is how signed F3 words it ("the product is the floor"). That needs other frequencies and GW170817 beside it.
+- Signed step 5 says the light/gravity speed difference is under 1e-15. The published range is -3e-15 to +7e-16, so one side is three times wider than the base says.
+- Signed step 15 gives Davisson-Germer as 0.167 nm. That is the predicted wavelength at 54 V. From a 0.215 nm spacing and a 50 degree peak (both from memory, not re-read) the measured one is 0.165 nm.
+- Signed step 12 puts the modern slope, 4.136e-15, beside Millikan 1916. His sodium slope was 4.128e-15, with about 0.5 percent error.
+- Evenson's full figures are in pending F3a, not in a signed step.
+- Not checked against a source: the Coulomb inverse-square figure (~1e-16), Lebedev 1900, Millikan 1909, the 2019 kilogram work. A secondary source puts Nichols-Hull within ten percent of Maxwell; the original was not read.
+
+**Would kill it**
+- Claim: Evenson 1972 is a measurement of c that could have come out otherwise, because its metre (krypton) and second (caesium) were defined separately. Refuted if either the wavelength or the frequency in that work turns out to have used an assumed value of c. Proposed check date (Claude's, not Josh's): 2027-01-15, by reading the full 1972 paper.
